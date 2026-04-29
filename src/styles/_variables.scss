@@ -24,8 +24,9 @@ $color-accent-dark: #c48010;
 
 // Neutral / UI
 $color-white: #ffffff;
-$color-background: #f7f5f0;
+$color-background: #f7f7f7;
 $color-background-alt: #eee9e0;
+$color-background-dark: #333333;
 $color-border: #d5cfc4;
 $color-shadow: rgba(0, 0, 0, 0.08);
 
@@ -43,8 +44,8 @@ $color-warning: #e8a820;
 // Typography
 // -----------------------------------------------------------------------------
 
-$font-family-base:    'Marcellus', Georgia, serif;
-$font-family-heading: Georgia, "Times New Roman", serif;
+$font-family-base: Georgia, "Marcellus", serif;
+$font-family-heading: "Marcellus", "Times New Roman", serif;
 $font-family-mono: "Courier New", Courier, monospace;
 
 $font-size-xs: 0.75rem; //  12px
@@ -56,6 +57,7 @@ $font-size-2xl: 1.5rem; //  24px
 $font-size-3xl: 1.875rem; //  30px
 $font-size-4xl: 2.25rem; //  36px
 $font-size-5xl: 3rem; //  48px
+$font-size-6xl: 4rem; //  64px
 
 $font-weight-regular: 400;
 $font-weight-medium: 500;

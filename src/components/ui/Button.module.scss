@@ -1,13 +1,13 @@
-@use '@/styles/variables' as vars;
-@use '@/styles/mixins' as mix;
+@use "@/styles/variables" as vars;
+@use "@/styles/mixins" as mix;
 
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: vars.$space-2;
-  font-family: vars.$font-family-base;
-  font-weight: vars.$font-weight-semibold;
+  font-family: vars.$font-family-heading;
+  font-weight: vars.$font-weight-regular;
   letter-spacing: 0.02em;
   border-radius: vars.$radius-base;
   border: 2px solid transparent;

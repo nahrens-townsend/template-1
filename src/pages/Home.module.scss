@@ -18,14 +18,85 @@
 }
 
 .heroTitle {
-  font-size: vars.$font-size-5xl;
+  font-size: vars.$font-size-4xl;
   font-weight: vars.$font-weight-regular;
   line-height: vars.$line-height-tight;
   margin-bottom: vars.$space-6;
-  font-family: vars.$font-family-base;
+  font-family: vars.$font-family-heading;
+
+  @include mix.respond-to("sm") {
+    font-size: vars.$font-size-6xl;
+  }
+}
+
+// ── What We Do ────────────────────────────────────────────────────────────────
+
+.whatWeDo {
+  background-color: vars.$color-white;
+  padding-block: vars.$space-24;
+}
+
+.whatWeDoInner {
+  @include mix.container;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: vars.$space-12;
+  align-items: center;
+
+  @include mix.respond-to("lg") {
+    grid-template-columns: 1fr 1fr;
+    gap: vars.$space-16;
+  }
+}
+
+.whatWeDoContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: vars.$space-6;
+}
+
+.whatWeDoTitle {
+  font-size: vars.$font-size-4xl;
+  font-weight: vars.$font-weight-regular;
+  color: vars.$color-text;
+  line-height: vars.$line-height-tight;
 
   @include mix.respond-to("md") {
-    font-size: vars.$font-size-5xl;
+    font-size: vars.$font-size-4xl;
+  }
+}
+
+.whatWeDoDesc {
+  font-size: vars.$font-size-lg;
+  color: vars.$color-text-light;
+  line-height: vars.$line-height-relaxed;
+  max-width: 50ch;
+}
+
+.whatWeDoLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: vars.$space-4;
+  margin-top: vars.$space-2;
+
+  a {
+    font-family: vars.$font-family-heading !important;
+    font-weight: vars.$font-weight-regular;
+  }
+}
+
+.whatWeDoImage {
+  border-radius: vars.$radius-base;
+  overflow: hidden;
+  box-shadow: vars.$shadow-lg;
+  aspect-ratio: 4 / 3;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 }
 
@@ -34,6 +105,10 @@
 .services {
   padding-block: vars.$space-24;
   background-color: vars.$color-background;
+
+  .sectionTitle {
+    color: vars.$color-text;
+  }
 }
 
 .section {
@@ -56,19 +131,20 @@
 }
 
 .sectionTitle {
+  font-family: vars.$font-family-heading;
   font-size: vars.$font-size-3xl;
-  font-weight: vars.$font-weight-bold;
-  color: vars.$color-text;
+  font-weight: vars.$font-weight-regular;
+  color: vars.$color-white;
   margin-bottom: vars.$space-4;
 
   @include mix.respond-to("md") {
-    font-size: vars.$font-size-4xl;
+    font-size: vars.$font-size-5xl;
   }
 }
 
 .sectionLead {
-  font-size: vars.$font-size-lg;
-  color: vars.$color-text-muted;
+  font-size: vars.$font-size-xl;
+  color: vars.$color-text-light;
   max-width: 55ch;
   margin-inline: auto;
 }
@@ -88,10 +164,14 @@
 }
 
 .card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
   background-color: vars.$color-white;
   border: vars.$border-width solid vars.$color-border;
-  border-radius: vars.$radius-lg;
-  padding: vars.$space-8;
+  border-radius: vars.$radius-base;
+  padding: vars.$space-6;
   box-shadow: vars.$shadow-sm;
   transition:
     box-shadow vars.$transition-base,
@@ -107,6 +187,16 @@
   font-size: vars.$font-size-4xl;
   margin-bottom: vars.$space-4;
   line-height: 1;
+  text-align: center;
+  border: 11px solid vars.$color-background;
+  border-radius: 100%;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: vars.$color-primary-dark;
+  margin-top: -75px;
 }
 
 .cardTitle {
@@ -118,15 +208,21 @@
 
 .cardDesc {
   font-size: vars.$font-size-base;
-  color: vars.$color-text-muted;
+  color: vars.$color-text-light;
   line-height: vars.$line-height-relaxed;
+  text-align: center;
+  margin-bottom: vars.$space-3;
+}
+
+.cardButton {
+  margin-top: auto;
 }
 
 // ── Why Us ────────────────────────────────────────────────────────────────────
 
 .whyUs {
   padding-block: vars.$space-24;
-  background-color: vars.$color-background-alt;
+  background-color: vars.$color-background-dark;
 }
 
 .statsRow {
@@ -148,17 +244,201 @@
 .statNumber {
   font-family: vars.$font-family-heading;
   font-size: vars.$font-size-4xl;
-  font-weight: vars.$font-weight-bold;
-  color: vars.$color-primary;
+  font-weight: vars.$font-weight-regular;
+  color: vars.$color-white;
   line-height: 1;
   margin-bottom: vars.$space-2;
 }
 
 .statLabel {
   font-size: vars.$font-size-sm;
-  color: vars.$color-text-muted;
+  color: vars.$color-text-light;
   text-transform: uppercase;
   letter-spacing: 0.06em;
+}
+
+// ── Gallery ────────────────────────────────────────────────────────────────────
+
+.gallery {
+  padding-block: vars.$space-24;
+  background-color: vars.$color-white;
+}
+
+.galleryHeader {
+  @include mix.container;
+  text-align: center;
+  margin-bottom: vars.$space-12;
+}
+
+.galleryTitle {
+  font-family: vars.$font-family-heading;
+  font-size: vars.$font-size-3xl;
+  font-weight: vars.$font-weight-regular;
+  color: vars.$color-text;
+  margin-bottom: vars.$space-4;
+
+  @include mix.respond-to("md") {
+    font-size: vars.$font-size-5xl;
+  }
+}
+
+.galleryDesc {
+  font-size: vars.$font-size-xl;
+  color: vars.$color-text-light;
+  max-width: 55ch;
+  margin-inline: auto;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: vars.$space-2;
+
+  @include mix.respond-to("sm") {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mix.respond-to("lg") {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.galleryItem {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: none;
+  border: 3px solid vars.$color-white;
+  outline: none;
+  cursor: pointer;
+  padding: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform vars.$transition-slow;
+  }
+
+  &:hover img,
+  &:focus-visible img {
+    transform: scale(1.04);
+  }
+
+  &:focus-visible {
+    outline: 3px solid vars.$color-accent;
+    outline-offset: 2px;
+    z-index: 1;
+  }
+}
+
+.galleryOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: vars.$color-white;
+  font-size: vars.$font-size-4xl;
+  transition: opacity vars.$transition-base;
+  pointer-events: none;
+
+  .galleryItem:hover &,
+  .galleryItem:focus-visible & {
+    opacity: 1;
+  }
+}
+
+// ── Lightbox ───────────────────────────────────────────────────────────────────
+
+.lightboxBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightboxInner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.lightboxImage {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: vars.$radius-base;
+  display: block;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+%lightboxBtn {
+  position: fixed;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: vars.$radius-full;
+  color: vars.$color-white;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  font-size: 1.75rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background vars.$transition-fast;
+  padding: 0;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  &:focus-visible {
+    @include mix.focus-ring;
+  }
+}
+
+.lightboxClose {
+  @extend %lightboxBtn;
+  top: vars.$space-4;
+  right: vars.$space-4;
+  font-size: vars.$font-size-base;
+}
+
+.lightboxPrev {
+  @extend %lightboxBtn;
+  top: 50%;
+  left: vars.$space-4;
+  transform: translateY(-50%);
+}
+
+.lightboxNext {
+  @extend %lightboxBtn;
+  top: 50%;
+  right: vars.$space-4;
+  transform: translateY(-50%);
+}
+
+.lightboxCounter {
+  position: fixed;
+  bottom: vars.$space-5;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: vars.$font-size-sm;
+  letter-spacing: 0.06em;
+  pointer-events: none;
 }
 
 // ── CTA Banner ────────────────────────────────────────────────────────────────
@@ -179,7 +459,7 @@
 
 .ctaTitle {
   font-size: vars.$font-size-3xl;
-  font-weight: vars.$font-weight-bold;
+  font-weight: vars.$font-weight-regular;
   color: vars.$color-white;
   margin-bottom: vars.$space-4;
 
