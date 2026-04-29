@@ -1,0 +1,71 @@
+@use '@/styles/variables' as vars;
+@use '@/styles/mixins' as mix;
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: vars.$color-primary-dark;
+  box-shadow: vars.$shadow-base;
+}
+
+.inner {
+  @include mix.container;
+  @include mix.flex-between;
+  padding-block: vars.$space-4;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: vars.$space-3;
+  text-decoration: none;
+
+  &Leaf {
+    font-size: vars.$font-size-2xl;
+    line-height: 1;
+  }
+
+  &Name {
+    font-family: vars.$font-family-heading;
+    font-size: vars.$font-size-xl;
+    font-weight: vars.$font-weight-bold;
+    color: vars.$color-white;
+    letter-spacing: 0.02em;
+  }
+}
+
+.nav {
+  display: none;
+  gap: vars.$space-8;
+
+  @include mix.respond-to('md') {
+    display: flex;
+  }
+}
+
+.navLink {
+  font-size: vars.$font-size-sm;
+  font-weight: vars.$font-weight-medium;
+  color: vars.$color-background;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding-block: vars.$space-2;
+  border-bottom: 2px solid transparent;
+  transition: color vars.$transition-fast, border-color vars.$transition-fast;
+
+  &:hover {
+    color: vars.$color-accent-light;
+    border-bottom-color: vars.$color-accent;
+    text-decoration: none;
+  }
+}
+
+.cta {
+  display: none;
+
+  @include mix.respond-to('md') {
+    display: block;
+  }
+}

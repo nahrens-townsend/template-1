@@ -1,0 +1,216 @@
+@use '@/styles/variables' as vars;
+@use '@/styles/mixins' as mix;
+
+// ── Hero ──────────────────────────────────────────────────────────────────────
+
+.hero {
+  background: linear-gradient(
+    135deg,
+    vars.$color-primary-dark 0%,
+    vars.$color-primary 60%,
+    vars.$color-primary-light 100%
+  );
+  color: vars.$color-white;
+  padding-block: vars.$space-24;
+  text-align: center;
+}
+
+.heroInner {
+  @include mix.container;
+}
+
+.heroEyebrow {
+  display: inline-block;
+  font-size: vars.$font-size-sm;
+  font-weight: vars.$font-weight-semibold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: vars.$color-accent-light;
+  margin-bottom: vars.$space-4;
+}
+
+.heroTitle {
+  font-size: vars.$font-size-4xl;
+  font-weight: vars.$font-weight-bold;
+  line-height: vars.$line-height-tight;
+  margin-bottom: vars.$space-6;
+
+  @include mix.respond-to('md') {
+    font-size: vars.$font-size-5xl;
+  }
+}
+
+.heroSubtitle {
+  font-size: vars.$font-size-lg;
+  color: vars.$color-background-alt;
+  line-height: vars.$line-height-relaxed;
+  max-width: 50ch;
+  margin-inline: auto;
+  margin-bottom: vars.$space-10;
+}
+
+.heroCta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: vars.$space-4;
+  justify-content: center;
+}
+
+// ── Services ──────────────────────────────────────────────────────────────────
+
+.services {
+  padding-block: vars.$space-24;
+  background-color: vars.$color-background;
+}
+
+.section {
+  @include mix.container;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: vars.$space-12;
+}
+
+.sectionEyebrow {
+  display: block;
+  font-size: vars.$font-size-sm;
+  font-weight: vars.$font-weight-semibold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: vars.$color-primary;
+  margin-bottom: vars.$space-3;
+}
+
+.sectionTitle {
+  font-size: vars.$font-size-3xl;
+  font-weight: vars.$font-weight-bold;
+  color: vars.$color-text;
+  margin-bottom: vars.$space-4;
+
+  @include mix.respond-to('md') {
+    font-size: vars.$font-size-4xl;
+  }
+}
+
+.sectionLead {
+  font-size: vars.$font-size-lg;
+  color: vars.$color-text-muted;
+  max-width: 55ch;
+  margin-inline: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: vars.$space-6;
+
+  @include mix.respond-to('sm') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mix.respond-to('lg') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  background-color: vars.$color-white;
+  border: vars.$border-width solid vars.$color-border;
+  border-radius: vars.$radius-lg;
+  padding: vars.$space-8;
+  box-shadow: vars.$shadow-sm;
+  transition: box-shadow vars.$transition-base, transform vars.$transition-base;
+
+  &:hover {
+    box-shadow: vars.$shadow-lg;
+    transform: translateY(-4px);
+  }
+}
+
+.cardIcon {
+  font-size: vars.$font-size-4xl;
+  margin-bottom: vars.$space-4;
+  line-height: 1;
+}
+
+.cardTitle {
+  font-size: vars.$font-size-xl;
+  font-weight: vars.$font-weight-semibold;
+  color: vars.$color-text;
+  margin-bottom: vars.$space-3;
+}
+
+.cardDesc {
+  font-size: vars.$font-size-base;
+  color: vars.$color-text-muted;
+  line-height: vars.$line-height-relaxed;
+}
+
+// ── Why Us ────────────────────────────────────────────────────────────────────
+
+.whyUs {
+  padding-block: vars.$space-24;
+  background-color: vars.$color-background-alt;
+}
+
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: vars.$space-8;
+  text-align: center;
+  margin-top: vars.$space-12;
+
+  @include mix.respond-to('md') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat {
+  padding: vars.$space-6;
+}
+
+.statNumber {
+  font-family: vars.$font-family-heading;
+  font-size: vars.$font-size-4xl;
+  font-weight: vars.$font-weight-bold;
+  color: vars.$color-primary;
+  line-height: 1;
+  margin-bottom: vars.$space-2;
+}
+
+.statLabel {
+  font-size: vars.$font-size-sm;
+  color: vars.$color-text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+// ── CTA Banner ────────────────────────────────────────────────────────────────
+
+.ctaBanner {
+  background: linear-gradient(135deg, vars.$color-secondary-dark, vars.$color-secondary);
+  padding-block: vars.$space-20;
+  text-align: center;
+}
+
+.ctaInner {
+  @include mix.container;
+}
+
+.ctaTitle {
+  font-size: vars.$font-size-3xl;
+  font-weight: vars.$font-weight-bold;
+  color: vars.$color-white;
+  margin-bottom: vars.$space-4;
+
+  @include mix.respond-to('md') {
+    font-size: vars.$font-size-4xl;
+  }
+}
+
+.ctaSubtitle {
+  font-size: vars.$font-size-lg;
+  color: rgba(vars.$color-white, 0.85);
+  margin-bottom: vars.$space-8;
+}

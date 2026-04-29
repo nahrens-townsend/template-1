@@ -1,0 +1,82 @@
+@use '@/styles/variables' as vars;
+@use '@/styles/mixins' as mix;
+
+.footer {
+  background-color: vars.$color-primary-dark;
+  color: vars.$color-background;
+  margin-top: auto;
+}
+
+.top {
+  @include mix.container;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: vars.$space-10;
+  padding-block: vars.$space-16;
+
+  @include mix.respond-to('md') {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: vars.$space-2;
+  margin-bottom: vars.$space-4;
+  font-family: vars.$font-family-heading;
+  font-size: vars.$font-size-xl;
+  font-weight: vars.$font-weight-bold;
+  color: vars.$color-white;
+}
+
+.tagline {
+  font-size: vars.$font-size-sm;
+  color: vars.$color-background-alt;
+  line-height: vars.$line-height-relaxed;
+  max-width: 28ch;
+}
+
+.colTitle {
+  font-size: vars.$font-size-sm;
+  font-weight: vars.$font-weight-semibold;
+  color: vars.$color-accent-light;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: vars.$space-4;
+}
+
+.linkList {
+  display: flex;
+  flex-direction: column;
+  gap: vars.$space-3;
+}
+
+.link {
+  font-size: vars.$font-size-sm;
+  color: vars.$color-background-alt;
+  text-decoration: none;
+  transition: color vars.$transition-fast;
+
+  &:hover {
+    color: vars.$color-accent-light;
+    text-decoration: none;
+  }
+}
+
+.bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-block: vars.$space-6;
+}
+
+.bottomInner {
+  @include mix.container;
+  @include mix.flex-between;
+  flex-wrap: wrap;
+  gap: vars.$space-3;
+}
+
+.copy {
+  font-size: vars.$font-size-xs;
+  color: vars.$color-text-light;
+}
