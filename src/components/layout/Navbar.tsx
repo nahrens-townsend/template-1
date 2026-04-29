@@ -19,7 +19,7 @@ export default function Navbar() {
               {label}
             </a>
           ))}
-          <Button variant="primary" size="sm" href="#contact">
+          <Button as="a" variant="primary" size="sm" href="#contact">
             Get a Quote
           </Button>
         </nav>

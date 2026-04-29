@@ -1,22 +1,7 @@
 @use "@/styles/variables" as vars;
 @use "@/styles/mixins" as mix;
 
-// ── Hero ──────────────────────────────────────────────────────────────────────
-
-.hero {
-  background: linear-gradient(
-    135deg,
-    vars.$color-primary-dark 0%,
-    vars.$color-primary 60%,
-    vars.$color-primary-light 100%
-  );
-  color: vars.$color-white;
-  padding-block: vars.$space-24;
-  text-align: center;
-  height: 600px;
-  display: flex;
-  align-items: center;
-}
+// ── Hero inner content (outer wrapper handled by HeroSlider) ─────────────────
 
 .heroInner {
   @include mix.container;

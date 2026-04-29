@@ -1,0 +1,67 @@
+@use '@/styles/variables' as vars;
+@use '@/styles/mixins' as mix;
+
+// The hero wrapper — stacks slides, overlay, and content in z-order
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  color: vars.$color-white;
+  text-align: center;
+}
+
+// ── Slide layers ─────────────────────────────────────────────────────────────
+
+.slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  z-index: 0;
+  // Cross-fade: each slide fades in and out independently
+  transition: opacity 1.4s ease-in-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.slideActive {
+  opacity: 1;
+  // Active slide sits on top so the incoming image always fades in over the
+  // outgoing one, giving a consistent cross-fade for all slide pairs including
+  // the wrap-around transition.
+  z-index: 1;
+}
+
+// ── Dark scrim so text stays legible over any photo ─────────────────────────
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0.30) 50%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+// ── Static content (sits above slides + overlay) ────────────────────────────
+
+.content {
+  @include mix.container;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}

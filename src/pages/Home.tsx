@@ -1,5 +1,6 @@
 import styles from "./Home.module.scss";
 import Button from "@/components/ui/Button";
+import HeroSlider from "@/components/sections/HeroSlider";
 
 const services = [
   {
@@ -45,11 +46,11 @@ export default function Home() {
   return (
     <>
       {/* ── Hero ── */}
-      <section className={styles.hero} id="home">
+      <HeroSlider id="home">
         <div className={styles.heroInner}>
           <h1 className={styles.heroTitle}>Your Dream Yard Starts Here</h1>
         </div>
-      </section>
+      </HeroSlider>
 
       {/* ── Services ── */}
       <section className={styles.services} id="services">
