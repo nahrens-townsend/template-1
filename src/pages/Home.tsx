@@ -191,7 +191,7 @@ export default function Home() {
       </HeroSlider>
 
       {/* ── What We Do ── */}
-      <section className={styles.whatWeDo}>
+      <section className={styles.whatWeDo} id="whatwedo">
         <div className={styles.whatWeDoInner}>
           <div className={styles.whatWeDoContent}>
             <h2 className={styles.whatWeDoTitle}>
@@ -410,7 +410,7 @@ export default function Home() {
             }}
             aria-label="Previous image"
           >
-            ‹
+            <AngleLeft fill="white" />
           </button>
 
           <button
@@ -423,7 +423,7 @@ export default function Home() {
             }}
             aria-label="Next image"
           >
-            ›
+            <AngleRight fill="white" />
           </button>
 
           <p className={styles.lightboxCounter}>
@@ -556,7 +556,7 @@ export default function Home() {
                 </div>
                 <Button
                   type="submit"
-                  variant="accent"
+                  variant="primary"
                   size="lg"
                   className={styles.contactFormSubmit}
                 >

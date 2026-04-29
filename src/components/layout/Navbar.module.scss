@@ -11,11 +11,11 @@
 
 .inner {
   @include mix.container;
-  @include mix.flex-between;
+  display: flex;
+  justify-content: center;
   padding-block: vars.$space-4;
   padding-top: 3rem;
   padding-bottom: 3rem;
-  justify-content: center;
 }
 
 .brand {
@@ -36,14 +36,20 @@
     color: vars.$color-text;
     letter-spacing: 0.02em;
   }
+
+  &:hover {
+    text-decoration: none;
+  }
 }
 
 .nav {
   display: none;
-  gap: 8rem;
+  gap: vars.$space-10;
   align-items: center;
+  width: 100%;
+  justify-content: space-between;
 
-  @include mix.respond-to("md") {
+  @include mix.respond-to("lg") {
     display: flex;
   }
 }
@@ -63,8 +69,8 @@
     border-color vars.$transition-fast;
 
   &:hover {
-    color: vars.$color-accent-light;
-    border-bottom-color: vars.$color-accent;
+    color: vars.$color-primary;
+    border-bottom-color: vars.$color-primary;
     text-decoration: none;
   }
 }
@@ -72,7 +78,107 @@
 .cta {
   display: none;
 
-  @include mix.respond-to("md") {
+  @include mix.respond-to("lg") {
     display: block;
   }
+}
+
+// ── Mobile bar (brand + hamburger) ──────────────────────────────────────────
+
+.mobileBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+
+  @include mix.respond-to("lg") {
+    display: none;
+  }
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: vars.$space-2;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: vars.$color-text;
+    border-radius: vars.$radius-full;
+    transition:
+      transform vars.$transition-base,
+      opacity vars.$transition-base;
+  }
+}
+
+.hamburgerOpen {
+  span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  span:nth-child(2) {
+    opacity: 0;
+  }
+
+  span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+// ── Mobile dropdown ──────────────────────────────────────────────────────────
+
+.mobileMenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 0;
+  overflow: hidden;
+  background-color: vars.$color-white;
+  border-top: 1px solid vars.$color-border;
+  box-shadow: vars.$shadow-base;
+  z-index: 99;
+  transition: max-height vars.$transition-slow;
+  text-align: center;
+
+  @include mix.respond-to("lg") {
+    display: none;
+  }
+}
+
+.mobileMenuOpen {
+  max-height: 500px;
+}
+
+.mobileLink {
+  display: block;
+  padding: vars.$space-4 vars.$space-6;
+  font-family: vars.$font-family-heading;
+  font-size: vars.$font-size-lg;
+  font-weight: vars.$font-weight-regular;
+  color: vars.$color-text;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+
+  &:hover {
+    color: vars.$color-primary;
+    text-decoration: none;
+  }
+}
+
+.mobileDivider {
+  margin: 0;
+  border: none;
+  border-top: 1px solid vars.$color-border;
+}
+
+.mobileCta {
+  padding: vars.$space-4 vars.$space-6;
 }

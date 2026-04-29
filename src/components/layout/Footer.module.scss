@@ -1,5 +1,5 @@
-@use '@/styles/variables' as vars;
-@use '@/styles/mixins' as mix;
+@use "@/styles/variables" as vars;
+@use "@/styles/mixins" as mix;
 
 .footer {
   background-color: vars.$color-primary-dark;
@@ -14,7 +14,7 @@
   gap: vars.$space-10;
   padding-block: vars.$space-16;
 
-  @include mix.respond-to('md') {
+  @include mix.respond-to("md") {
     grid-template-columns: 2fr 1fr 1fr;
   }
 }
@@ -38,9 +38,9 @@
 }
 
 .colTitle {
-  font-size: vars.$font-size-sm;
-  font-weight: vars.$font-weight-semibold;
-  color: vars.$color-accent-light;
+  font-size: vars.$font-size-lg;
+  font-weight: vars.$font-weight-regular;
+  color: vars.$color-white;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-bottom: vars.$space-4;

@@ -238,7 +238,7 @@
 
 .cardTitle {
   font-size: vars.$font-size-xl;
-  font-weight: vars.$font-weight-semibold;
+  font-weight: vars.$font-weight-regular;
   color: vars.$color-text;
   margin-bottom: vars.$space-3;
 }
@@ -285,11 +285,15 @@
 
 .statNumber {
   font-family: vars.$font-family-heading;
-  font-size: vars.$font-size-4xl;
+  font-size: vars.$font-size-2xl;
   font-weight: vars.$font-weight-regular;
   color: vars.$color-white;
   line-height: 1;
   margin-bottom: vars.$space-2;
+
+  @include mix.respond-to("md") {
+    font-size: vars.$font-size-4xl;
+  }
 }
 
 .statLabel {
@@ -436,12 +440,9 @@
 
 %lightboxBtn {
   position: fixed;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: vars.$radius-full;
   color: vars.$color-white;
-  width: 48px;
-  height: 48px;
+  width: 30px;
+  height: 30px;
   cursor: pointer;
   font-size: 1.75rem;
   line-height: 1;
@@ -451,8 +452,9 @@
   transition: background vars.$transition-fast;
   padding: 0;
 
-  &:hover {
-    background: rgba(255, 255, 255, 0.22);
+  @include mix.respond-to("md") {
+    width: 48px;
+    height: 48px;
   }
 
   &:focus-visible {
@@ -656,17 +658,18 @@
 }
 
 .contactLeaves {
+  display: none;
   position: absolute;
-  bottom: 0;
+  bottom: -33px;
   left: 0;
   width: 140px;
   pointer-events: none;
   user-select: none;
   transform: rotate(-90deg);
-  transform-origin: bottom left;
 
   @include mix.respond-to("md") {
     width: 340px;
+    display: block;
   }
 }
 
@@ -687,6 +690,11 @@
   display: flex;
   flex-direction: column;
   gap: vars.$space-6;
+  align-items: center;
+
+  @include mix.respond-to("lg") {
+    align-items: flex-start;
+  }
 }
 
 .contactEyebrow {
@@ -705,9 +713,14 @@
   color: vars.$color-text;
   line-height: vars.$line-height-tight;
   text-transform: capitalize;
+  text-align: center;
 
   @include mix.respond-to("md") {
     font-size: vars.$font-size-4xl;
+  }
+
+  @include mix.respond-to("lg") {
+    text-align: left;
   }
 }
 
@@ -716,6 +729,11 @@
   color: vars.$color-text;
   line-height: vars.$line-height-relaxed;
   max-width: 48ch;
+  text-align: center;
+
+  @include mix.respond-to("lg") {
+    text-align: left;
+  }
 }
 
 .contactPromises {
@@ -730,6 +748,7 @@
 .contactPromise {
   display: flex;
   align-items: center;
+  justify-content: start;
   gap: vars.$space-3;
   font-size: vars.$font-size-base;
   color: rgba(vars.$color-text, 0.9);
@@ -745,6 +764,7 @@
   border-radius: vars.$radius-base;
   padding: vars.$space-8;
   box-shadow: vars.$shadow-lg;
+  z-index: 1;
 }
 
 .contactForm {
@@ -809,6 +829,7 @@
 
 .contactFormSubmit {
   width: 100%;
+  background-color: vars.$color-primary;
 }
 
 .contactSuccess {

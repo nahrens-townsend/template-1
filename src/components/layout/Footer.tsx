@@ -1,10 +1,10 @@
-import styles from './Footer.module.scss'
+import styles from "./Footer.module.scss";
 
-const services = ['Lawn Care', 'Garden Design', 'Tree Trimming', 'Irrigation', 'Snow Removal']
-const company  = ['About Us', 'Our Team', 'Careers', 'Blog', 'Contact']
+const services = ["Garden Design", "Hardscaping", "Tree Services"];
+const company = ["Services", "About", "Gallery", "Contact"];
 
 export default function Footer() {
-  const year = new Date().getFullYear()
+  const year = new Date().getFullYear();
 
   return (
     <footer className={styles.footer}>
@@ -21,9 +21,11 @@ export default function Footer() {
         <div>
           <p className={styles.colTitle}>Services</p>
           <ul className={styles.linkList}>
-            {services.map(s => (
+            {services.map((s) => (
               <li key={s}>
-                <a href="#services" className={styles.link}>{s}</a>
+                <a href="#services" className={styles.link}>
+                  {s}
+                </a>
               </li>
             ))}
           </ul>
@@ -32,9 +34,11 @@ export default function Footer() {
         <div>
           <p className={styles.colTitle}>Company</p>
           <ul className={styles.linkList}>
-            {company.map(c => (
+            {company.map((c) => (
               <li key={c}>
-                <span className={styles.link}>{c}</span>
+                <a href={`#${c.toLowerCase()}`} className={styles.link}>
+                  {c}
+                </a>
               </li>
             ))}
           </ul>
@@ -50,5 +54,5 @@ export default function Footer() {
         </div>
       </div>
     </footer>
-  )
+  );
 }
