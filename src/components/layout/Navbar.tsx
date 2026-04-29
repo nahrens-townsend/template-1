@@ -1,35 +1,29 @@
-import styles from './Navbar.module.scss'
-import Button from '@/components/ui/Button'
+import styles from "./Navbar.module.scss";
+import Button from "@/components/ui/Button";
 
 const links = [
-  { label: 'Services', href: '#services' },
-  { label: 'About',    href: '#about'    },
-  { label: 'Contact',  href: '#contact'  },
-]
+  { label: "Services", href: "#services" },
+  { label: "About", href: "#about" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "Contact", href: "#contact" },
+];
 
 export default function Navbar() {
   return (
     <header className={styles.navbar}>
-      <div className={styles.inner}>
-        <a href="/" className={styles.brand}>
-          <span className={styles.brandLeaf} aria-hidden>🌿</span>
-          <span className={styles.brandName}>GreenScape</span>
-        </a>
-
+      <div className={`${styles.inner}`}>
         <nav className={styles.nav} aria-label="Main navigation">
+          <a href="/">Logo</a>
           {links.map(({ label, href }) => (
             <a key={href} href={href} className={styles.navLink}>
               {label}
             </a>
           ))}
-        </nav>
-
-        <div className={styles.cta}>
-          <Button as="a" href="#contact" variant="accent" size="sm">
-            Free Quote
+          <Button variant="primary" size="sm" href="#contact">
+            Get a Quote
           </Button>
-        </div>
+        </nav>
       </div>
     </header>
-  )
+  );
 }

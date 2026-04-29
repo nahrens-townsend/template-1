@@ -1,5 +1,5 @@
-@use '@/styles/variables' as vars;
-@use '@/styles/mixins' as mix;
+@use "@/styles/variables" as vars;
+@use "@/styles/mixins" as mix;
 
 // ── Hero ──────────────────────────────────────────────────────────────────────
 
@@ -13,6 +13,9 @@
   color: vars.$color-white;
   padding-block: vars.$space-24;
   text-align: center;
+  height: 600px;
+  display: flex;
+  align-items: center;
 }
 
 .heroInner {
@@ -30,30 +33,15 @@
 }
 
 .heroTitle {
-  font-size: vars.$font-size-4xl;
-  font-weight: vars.$font-weight-bold;
+  font-size: vars.$font-size-5xl;
+  font-weight: vars.$font-weight-regular;
   line-height: vars.$line-height-tight;
   margin-bottom: vars.$space-6;
+  font-family: vars.$font-family-base;
 
-  @include mix.respond-to('md') {
+  @include mix.respond-to("md") {
     font-size: vars.$font-size-5xl;
   }
-}
-
-.heroSubtitle {
-  font-size: vars.$font-size-lg;
-  color: vars.$color-background-alt;
-  line-height: vars.$line-height-relaxed;
-  max-width: 50ch;
-  margin-inline: auto;
-  margin-bottom: vars.$space-10;
-}
-
-.heroCta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: vars.$space-4;
-  justify-content: center;
 }
 
 // ── Services ──────────────────────────────────────────────────────────────────
@@ -88,7 +76,7 @@
   color: vars.$color-text;
   margin-bottom: vars.$space-4;
 
-  @include mix.respond-to('md') {
+  @include mix.respond-to("md") {
     font-size: vars.$font-size-4xl;
   }
 }
@@ -105,11 +93,11 @@
   grid-template-columns: 1fr;
   gap: vars.$space-6;
 
-  @include mix.respond-to('sm') {
+  @include mix.respond-to("sm") {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  @include mix.respond-to('lg') {
+  @include mix.respond-to("lg") {
     grid-template-columns: repeat(3, 1fr);
   }
 }
@@ -120,7 +108,9 @@
   border-radius: vars.$radius-lg;
   padding: vars.$space-8;
   box-shadow: vars.$shadow-sm;
-  transition: box-shadow vars.$transition-base, transform vars.$transition-base;
+  transition:
+    box-shadow vars.$transition-base,
+    transform vars.$transition-base;
 
   &:hover {
     box-shadow: vars.$shadow-lg;
@@ -161,7 +151,7 @@
   text-align: center;
   margin-top: vars.$space-12;
 
-  @include mix.respond-to('md') {
+  @include mix.respond-to("md") {
     grid-template-columns: repeat(4, 1fr);
   }
 }
@@ -189,7 +179,11 @@
 // ── CTA Banner ────────────────────────────────────────────────────────────────
 
 .ctaBanner {
-  background: linear-gradient(135deg, vars.$color-secondary-dark, vars.$color-secondary);
+  background: linear-gradient(
+    135deg,
+    vars.$color-secondary-dark,
+    vars.$color-secondary
+  );
   padding-block: vars.$space-20;
   text-align: center;
 }
@@ -204,7 +198,7 @@
   color: vars.$color-white;
   margin-bottom: vars.$space-4;
 
-  @include mix.respond-to('md') {
+  @include mix.respond-to("md") {
     font-size: vars.$font-size-4xl;
   }
 }
