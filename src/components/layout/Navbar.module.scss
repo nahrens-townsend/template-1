@@ -1,11 +1,11 @@
-@use '@/styles/variables' as vars;
-@use '@/styles/mixins' as mix;
+@use "@/styles/variables" as vars;
+@use "@/styles/mixins" as mix;
 
 .navbar {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: vars.$color-primary-dark;
+  background-color: vars.$color-white;
   box-shadow: vars.$shadow-base;
 }
 
@@ -13,6 +13,8 @@
   @include mix.container;
   @include mix.flex-between;
   padding-block: vars.$space-4;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
 }
 
 .brand {
@@ -30,7 +32,7 @@
     font-family: vars.$font-family-heading;
     font-size: vars.$font-size-xl;
     font-weight: vars.$font-weight-bold;
-    color: vars.$color-white;
+    color: vars.$color-text;
     letter-spacing: 0.02em;
   }
 }
@@ -39,21 +41,23 @@
   display: none;
   gap: vars.$space-8;
 
-  @include mix.respond-to('md') {
+  @include mix.respond-to("md") {
     display: flex;
   }
 }
 
 .navLink {
-  font-size: vars.$font-size-sm;
-  font-weight: vars.$font-weight-medium;
-  color: vars.$color-background;
+  font-size: 1.5rem;
+  font-weight: vars.$font-weight-regular;
+  color: vars.$color-text;
   text-decoration: none;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   padding-block: vars.$space-2;
   border-bottom: 2px solid transparent;
-  transition: color vars.$transition-fast, border-color vars.$transition-fast;
+  transition:
+    color vars.$transition-fast,
+    border-color vars.$transition-fast;
 
   &:hover {
     color: vars.$color-accent-light;
@@ -65,7 +69,7 @@
 .cta {
   display: none;
 
-  @include mix.respond-to('md') {
+  @include mix.respond-to("md") {
     display: block;
   }
 }
