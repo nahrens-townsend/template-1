@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+/// <reference types="vite-plugin-svgr/client" />
 
 // CSS Modules (*.module.scss / *.module.css) → typed class-name map
 declare module '*.module.scss' {

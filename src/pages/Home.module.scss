@@ -51,9 +51,15 @@
 
 .whatWeDoContent {
   display: flex;
+  align-items: center;
+  text-align: center;
   flex-direction: column;
-  align-items: flex-start;
   gap: vars.$space-6;
+
+  @include mix.respond-to("lg") {
+    align-items: flex-start;
+    text-align: start;
+  }
 }
 
 .whatWeDoTitle {
@@ -77,8 +83,14 @@
 .whatWeDoLinks {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
   gap: vars.$space-4;
   margin-top: vars.$space-2;
+
+  @include mix.respond-to("md") {
+    font-size: vars.$font-size-4xl;
+  }
 
   a {
     font-family: vars.$font-family-heading !important;
@@ -103,11 +115,35 @@
 // ── Services ──────────────────────────────────────────────────────────────────
 
 .services {
+  position: relative;
+  overflow: hidden;
   padding-block: vars.$space-24;
   background-color: vars.$color-background;
 
+  .section {
+    z-index: 1;
+    position: relative;
+  }
+
   .sectionTitle {
     color: vars.$color-text;
+  }
+
+  .sectionLead {
+    color: vars.$color-text;
+  }
+}
+
+.servicesLeaves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 140px;
+  pointer-events: none;
+  user-select: none;
+
+  @include mix.respond-to("md") {
+    width: 340px;
   }
 }
 
@@ -152,13 +188,14 @@
 .grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: vars.$space-6;
+  gap: vars.$space-14;
 
   @include mix.respond-to("sm") {
     grid-template-columns: repeat(2, 1fr);
   }
 
   @include mix.respond-to("lg") {
+    gap: vars.$space-6;
     grid-template-columns: repeat(3, 1fr);
   }
 }
@@ -222,7 +259,11 @@
 
 .whyUs {
   padding-block: vars.$space-24;
-  background-color: vars.$color-background-dark;
+  background-color: vars.$color-primary;
+
+  .sectionLead {
+    color: vars.$color-white;
+  }
 }
 
 .statsRow {
@@ -239,6 +280,7 @@
 
 .stat {
   padding: vars.$space-6;
+  color: vars.$color-white;
 }
 
 .statNumber {
@@ -255,6 +297,7 @@
   color: vars.$color-text-light;
   text-transform: uppercase;
   letter-spacing: 0.06em;
+  color: vars.$color-white;
 }
 
 // ── Gallery ────────────────────────────────────────────────────────────────────
@@ -262,6 +305,13 @@
 .gallery {
   padding-block: vars.$space-24;
   background-color: vars.$color-white;
+}
+
+.galleryInner {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
 }
 
 .galleryHeader {
@@ -313,6 +363,7 @@
   outline: none;
   cursor: pointer;
   padding: 0;
+  border-radius: vars.$radius-base;
 
   img {
     width: 100%;
@@ -441,35 +492,340 @@
   pointer-events: none;
 }
 
-// ── CTA Banner ────────────────────────────────────────────────────────────────
+// ── Reviews ───────────────────────────────────────────────────────────────────
 
-.ctaBanner {
-  background: linear-gradient(
-    135deg,
-    vars.$color-secondary-dark,
-    vars.$color-secondary
-  );
-  padding-block: vars.$space-20;
+.reviews {
+  padding-block: vars.$space-24;
+  background-color: vars.$color-background-alt;
+}
+
+.reviewsInner {
+  @include mix.container;
   text-align: center;
 }
 
-.ctaInner {
-  @include mix.container;
+.reviewsHeader {
+  margin-bottom: vars.$space-4;
 }
 
-.ctaTitle {
+.reviewsTitle {
+  font-family: vars.$font-family-heading;
   font-size: vars.$font-size-3xl;
   font-weight: vars.$font-weight-regular;
-  color: vars.$color-white;
+  color: vars.$color-text;
+
+  @include mix.respond-to("md") {
+    font-size: vars.$font-size-5xl;
+  }
+}
+
+.reviewsCarousel {
+  display: flex;
+  align-items: center;
+  gap: vars.$space-4;
+  max-width: 780px;
+  margin-inline: auto;
+
+  @include mix.respond-to("md") {
+    gap: vars.$space-6;
+  }
+}
+
+.emblaViewport {
+  overflow: hidden;
+  flex: 1;
+  border-radius: vars.$radius-lg;
+}
+
+.emblaContainer {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+}
+
+.emblaSlide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.reviewArrow {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  color: vars.$color-text;
+  font-size: vars.$font-size-6xl;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background vars.$transition-base,
+    border-color vars.$transition-base,
+    color vars.$transition-base,
+    box-shadow vars.$transition-base;
+
+  &:hover {
+    color: vars.$color-primary;
+  }
+
+  &:focus-visible {
+    @include mix.focus-ring;
+  }
+}
+
+.reviewCard {
+  padding: vars.$space-4 0;
+
+  @include mix.respond-to("md") {
+    padding: vars.$space-4 vars.$space-8;
+  }
+}
+
+.reviewCardTitle {
+  font-family: vars.$font-family-heading;
+  font-size: vars.$font-size-2xl;
+  font-weight: vars.$font-weight-regular;
+  color: vars.$color-text;
   margin-bottom: vars.$space-4;
+}
+
+.reviewBody {
+  font-size: vars.$font-size-lg;
+  color: vars.$color-text-muted;
+  line-height: vars.$line-height-relaxed;
+  margin-bottom: vars.$space-6;
+  font-style: italic;
+}
+
+.reviewStars {
+  font-size: vars.$font-size-xl;
+  color: vars.$color-accent;
+  letter-spacing: 0.12em;
+  margin-bottom: vars.$space-3;
+}
+
+.reviewName {
+  font-size: vars.$font-size-sm;
+  font-weight: vars.$font-weight-semibold;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: vars.$color-text-light;
+}
+
+.reviewDots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: vars.$space-3;
+  margin-top: vars.$space-8;
+}
+
+.reviewDot {
+  width: 9px;
+  height: 9px;
+  border-radius: vars.$radius-full;
+  background: vars.$color-border;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background vars.$transition-base,
+    transform vars.$transition-base;
+
+  &:hover {
+    background: vars.$color-primary-light;
+  }
+
+  &:focus-visible {
+    @include mix.focus-ring;
+  }
+}
+
+.reviewDotActive {
+  background: vars.$color-primary;
+  transform: scale(1.4);
+}
+
+// ── Contact ────────────────────────────────────────────────────────────────────
+
+.contact {
+  background-color: vars.$color-white;
+  padding-block: vars.$space-24;
+  position: relative;
+}
+
+.contactLeaves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 140px;
+  pointer-events: none;
+  user-select: none;
+  transform: rotate(-90deg);
+  transform-origin: bottom left;
+
+  @include mix.respond-to("md") {
+    width: 340px;
+  }
+}
+
+.contactInner {
+  @include mix.container;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: vars.$space-12;
+  align-items: start;
+
+  @include mix.respond-to("lg") {
+    grid-template-columns: 1fr 1fr;
+    gap: vars.$space-16;
+  }
+}
+
+.contactLeft {
+  display: flex;
+  flex-direction: column;
+  gap: vars.$space-6;
+}
+
+.contactEyebrow {
+  display: inline-block;
+  font-size: vars.$font-size-sm;
+  font-weight: vars.$font-weight-semibold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: vars.$color-accent-light;
+}
+
+.contactTitle {
+  font-family: vars.$font-family-heading;
+  font-size: vars.$font-size-3xl;
+  font-weight: vars.$font-weight-regular;
+  color: vars.$color-text;
+  line-height: vars.$line-height-tight;
+  text-transform: capitalize;
 
   @include mix.respond-to("md") {
     font-size: vars.$font-size-4xl;
   }
 }
 
-.ctaSubtitle {
+.contactText {
   font-size: vars.$font-size-lg;
-  color: rgba(vars.$color-white, 0.85);
-  margin-bottom: vars.$space-8;
+  color: vars.$color-text;
+  line-height: vars.$line-height-relaxed;
+  max-width: 48ch;
+}
+
+.contactPromises {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: vars.$space-3;
+  padding: 0;
+  margin: 0;
+}
+
+.contactPromise {
+  display: flex;
+  align-items: center;
+  gap: vars.$space-3;
+  font-size: vars.$font-size-base;
+  color: rgba(vars.$color-text, 0.9);
+
+  svg {
+    flex-shrink: 0;
+    color: vars.$color-accent;
+  }
+}
+
+.contactRight {
+  background-color: vars.$color-white;
+  border-radius: vars.$radius-base;
+  padding: vars.$space-8;
+  box-shadow: vars.$shadow-lg;
+}
+
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: vars.$space-5;
+}
+
+.contactFormRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: vars.$space-5;
+
+  @include mix.respond-to("sm") {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.contactFormGroup {
+  display: flex;
+  flex-direction: column;
+  gap: vars.$space-2;
+
+  label {
+    font-size: vars.$font-size-base;
+    font-weight: vars.$font-weight-regular;
+    font-family: vars.$font-family-heading;
+    color: vars.$color-text;
+    letter-spacing: 0.02em;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: vars.$space-3 vars.$space-4;
+    font-size: vars.$font-size-base;
+    font-family: vars.$font-family-base;
+    color: vars.$color-text;
+    background-color: vars.$color-background;
+    border: vars.$border-width solid vars.$color-border;
+    border-radius: vars.$radius-base;
+    transition:
+      border-color vars.$transition-fast,
+      box-shadow vars.$transition-fast;
+    outline: none;
+
+    &::placeholder {
+      color: vars.$color-text-light;
+    }
+
+    &:focus {
+      border-color: vars.$color-primary;
+      box-shadow: 0 0 0 3px rgba(vars.$color-primary, 0.15);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+}
+
+.contactFormSubmit {
+  width: 100%;
+}
+
+.contactSuccess {
+  text-align: center;
+  padding: vars.$space-12 vars.$space-6;
+
+  p {
+    font-size: vars.$font-size-lg;
+    color: vars.$color-text-light;
+    margin-top: vars.$space-2;
+  }
+}
+
+.contactSuccessTitle {
+  font-family: vars.$font-family-heading;
+  font-size: vars.$font-size-2xl;
+  font-weight: vars.$font-weight-regular;
+  color: vars.$color-primary;
+  margin-bottom: vars.$space-2;
 }
