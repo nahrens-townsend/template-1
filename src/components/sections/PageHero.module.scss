@@ -1,0 +1,19 @@
+@use "@/styles/variables" as vars;
+@use "@/styles/mixins" as mix;
+
+.pageHero {
+  background-color: vars.$color-primary;
+  padding-block: 35px;
+}
+
+.pageHeroInner {
+  @include mix.container;
+}
+
+.pageHeroTitle {
+  font-size: vars.$font-size-4xl;
+  font-weight: vars.$font-weight-regular;
+  font-family: vars.$font-family-heading;
+  color: vars.$color-white;
+  line-height: vars.$line-height-tight;
+}

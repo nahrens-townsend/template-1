@@ -2,16 +2,40 @@ import { useState, useEffect, useRef, Fragment } from "react";
 import styles from "./Navbar.module.scss";
 import Button from "@/components/ui/Button";
 
-const links = [
-  { label: "About", href: "#whatwedo" },
-  { label: "Services", href: "#services" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Contact", href: "#contact" },
+interface NavChild {
+  label: string;
+  href: string;
+}
+
+interface NavLink {
+  label: string;
+  href: string;
+  children?: NavChild[];
+}
+
+const links: NavLink[] = [
+  { label: "ABOUT", href: "/about" },
+  {
+    label: "SERVICES",
+    href: "/services",
+    children: [
+      { label: "GARDEN DESIGN", href: "/services/garden-design" },
+      { label: "HARDSCAPES", href: "/services/hardscapes" },
+      { label: "TREE SERVICES", href: "/services/tree-services" },
+    ],
+  },
+  { label: "GALLERY", href: "/gallery" },
+  { label: "CONTACT", href: "/contact" },
 ];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
+
+  const toggleDropdown = (href: string) => {
+    setOpenDropdown((prev) => (prev === href ? null : href));
+  };
 
   useEffect(() => {
     const el = headerRef.current;
@@ -47,19 +71,39 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Desktop nav — unchanged */}
+        {/* Desktop nav */}
         <nav className={styles.nav} aria-label="Main navigation">
           <a href="/" className={styles.brand}>
             <span className={styles.brandLeaf}>🌿</span>
             <span className={styles.brandName}>GreenScape</span>
           </a>
-          {links.map(({ label, href }) => (
-            <a key={href} href={href} className={styles.navLink}>
-              {label}
-            </a>
-          ))}
+          {links.map(({ label, href, children }) =>
+            children ? (
+              <div key={href} className={styles.navItem}>
+                <a href={href} className={styles.navLink}>
+                  {label}
+                </a>
+                <div className={styles.dropdown} role="menu">
+                  {children.map((child) => (
+                    <a
+                      key={child.href}
+                      href={child.href}
+                      className={styles.dropdownLink}
+                      role="menuitem"
+                    >
+                      {child.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <a key={href} href={href} className={styles.navLink}>
+                {label}
+              </a>
+            ),
+          )}
           <Button as="a" variant="primary" size="sm" href="#contact">
-            Get a Quote
+            GET A QUOTE
           </Button>
         </nav>
       </div>
@@ -69,15 +113,45 @@ export default function Navbar() {
         className={`${styles.mobileMenu}${isOpen ? ` ${styles.mobileMenuOpen}` : ""}`}
         aria-hidden={!isOpen}
       >
-        {links.map(({ label, href }) => (
+        {links.map(({ label, href, children }) => (
           <Fragment key={href}>
             <a
-              href={href}
+              href={children ? undefined : href}
               className={styles.mobileLink}
-              onClick={() => setIsOpen(false)}
+              onClick={(e) => {
+                if (children) {
+                  e.preventDefault();
+                  toggleDropdown(href);
+                } else {
+                  setIsOpen(false);
+                }
+              }}
             >
               {label}
+              {children && (
+                <span
+                  className={`${styles.mobileArrow}${openDropdown === href ? ` ${styles.mobileArrowOpen}` : ""}`}
+                >
+                  ▾
+                </span>
+              )}
             </a>
+            {children && (
+              <div
+                className={`${styles.mobileSubLinks}${openDropdown === href ? ` ${styles.mobileSubLinksOpen}` : ""}`}
+              >
+                {children.map((child) => (
+                  <a
+                    key={child.href}
+                    href={child.href}
+                    className={styles.mobileSubLink}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {child.label}
+                  </a>
+                ))}
+              </div>
+            )}
             <hr className={styles.mobileDivider} />
           </Fragment>
         ))}
@@ -89,7 +163,7 @@ export default function Navbar() {
             href="#contact"
             onClick={() => setIsOpen(false)}
           >
-            Get a Quote
+            GET A QUOTE
           </Button>
         </div>
       </div>

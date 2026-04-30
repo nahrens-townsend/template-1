@@ -153,7 +153,7 @@
 }
 
 .mobileMenuOpen {
-  max-height: 500px;
+  max-height: 800px;
 }
 
 .mobileLink {
@@ -181,4 +181,107 @@
 
 .mobileCta {
   padding: vars.$space-4 vars.$space-6;
+}
+
+// ── Desktop dropdown ──────────────────────────────────────────────────────────
+
+.navItem {
+  position: relative;
+
+  &:hover .dropdown,
+  &:focus-within .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + vars.$space-3);
+  left: 100%;
+  transform: translateX(-50%) translateY(-8px);
+  min-width: 210px;
+  background-color: vars.$color-white;
+  border-radius: vars.$radius-base;
+  box-shadow: vars.$shadow-lg;
+  border: 1px solid vars.$color-border;
+  padding: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity vars.$transition-fast,
+    visibility vars.$transition-fast,
+    transform vars.$transition-fast;
+  z-index: 200;
+
+  // Bridge gap so hover isn't broken when moving cursor toward dropdown
+  &::before {
+    content: "";
+    position: absolute;
+    top: -#{vars.$space-3};
+    left: 0;
+    right: 0;
+    height: vars.$space-3;
+  }
+}
+
+.dropdownLink {
+  display: block;
+  padding: vars.$space-3 vars.$space-6;
+  font-family: vars.$font-family-heading;
+  font-size: vars.$font-size-lg;
+  font-weight: vars.$font-weight-regular;
+  color: vars.$color-text;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-transform: capitalize !important;
+  transition:
+    color vars.$transition-fast,
+    background-color vars.$transition-fast;
+
+  &:hover {
+    color: vars.$color-primary;
+    text-decoration: none;
+  }
+}
+
+// ── Mobile sub-links ──────────────────────────────────────────────────────────
+
+.mobileArrow {
+  display: inline-block;
+  margin-left: vars.$space-2;
+  font-size: 0.75rem;
+  transition: transform vars.$transition-base;
+}
+
+.mobileArrowOpen {
+  transform: rotate(180deg);
+}
+
+.mobileSubLinks {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height vars.$transition-slow;
+}
+
+.mobileSubLinksOpen {
+  max-height: 240px;
+}
+
+.mobileSubLink {
+  display: block;
+  padding: vars.$space-3 vars.$space-10;
+  font-family: vars.$font-family-heading;
+  font-size: vars.$font-size-lg;
+  font-weight: vars.$font-weight-regular;
+  color: vars.$color-text-muted;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+
+  &:hover {
+    color: vars.$color-primary;
+    text-decoration: none;
+  }
 }

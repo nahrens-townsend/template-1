@@ -1,0 +1,192 @@
+@use "@/styles/variables" as vars;
+@use "@/styles/mixins" as mix;
+
+// ── Gallery ────────────────────────────────────────────────────────────────────
+
+.gallery {
+  padding-block: vars.$space-24;
+  background-color: vars.$color-white;
+}
+
+.galleryInner {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.galleryHeader {
+  @include mix.container;
+  text-align: center;
+  margin-bottom: vars.$space-12;
+}
+
+.galleryTitle {
+  font-family: vars.$font-family-heading;
+  font-size: vars.$font-size-3xl;
+  font-weight: vars.$font-weight-regular;
+  color: vars.$color-text;
+  margin-bottom: vars.$space-4;
+
+  @include mix.respond-to("md") {
+    font-size: vars.$font-size-5xl;
+  }
+}
+
+.galleryDesc {
+  font-size: vars.$font-size-xl;
+  color: vars.$color-text-light;
+  max-width: 55ch;
+  margin-inline: auto;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: vars.$space-2;
+
+  @include mix.respond-to("sm") {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mix.respond-to("lg") {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.galleryItem {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: none;
+  border: 3px solid vars.$color-white;
+  outline: none;
+  cursor: pointer;
+  padding: 0;
+  border-radius: vars.$radius-base;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform vars.$transition-slow;
+  }
+
+  &:hover img,
+  &:focus-visible img {
+    transform: scale(1.04);
+  }
+
+  &:focus-visible {
+    outline: 3px solid vars.$color-accent;
+    outline-offset: 2px;
+    z-index: 1;
+  }
+}
+
+.galleryOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: vars.$color-white;
+  font-size: vars.$font-size-4xl;
+  transition: opacity vars.$transition-base;
+  pointer-events: none;
+
+  .galleryItem:hover &,
+  .galleryItem:focus-visible & {
+    opacity: 1;
+  }
+}
+
+// ── Lightbox ───────────────────────────────────────────────────────────────────
+
+.lightboxBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightboxInner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.lightboxImage {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: vars.$radius-base;
+  display: block;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+%lightboxBtn {
+  position: fixed;
+  color: vars.$color-white;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-size: 1.75rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background vars.$transition-fast;
+  padding: 0;
+
+  @include mix.respond-to("md") {
+    width: 48px;
+    height: 48px;
+  }
+
+  &:focus-visible {
+    @include mix.focus-ring;
+  }
+}
+
+.lightboxClose {
+  @extend %lightboxBtn;
+  top: vars.$space-4;
+  right: vars.$space-4;
+  font-size: vars.$font-size-base;
+}
+
+.lightboxPrev {
+  @extend %lightboxBtn;
+  top: 50%;
+  left: vars.$space-4;
+  transform: translateY(-50%);
+}
+
+.lightboxNext {
+  @extend %lightboxBtn;
+  top: 50%;
+  right: vars.$space-4;
+  transform: translateY(-50%);
+}
+
+.lightboxCounter {
+  position: fixed;
+  bottom: vars.$space-5;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: vars.$font-size-sm;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}

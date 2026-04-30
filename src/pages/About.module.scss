@@ -1,0 +1,148 @@
+@use "@/styles/variables" as vars;
+@use "@/styles/mixins" as mix;
+
+// ── About ─────────────────────────────────────────────────────────────────────
+
+.about {
+  background-color: vars.$color-white;
+  padding-block: vars.$space-24;
+}
+
+.aboutInner {
+  @include mix.container;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: vars.$space-12;
+  align-items: center;
+
+  // Image first in markup = left column, content = right column
+  @include mix.respond-to("lg") {
+    grid-template-columns: 1fr 1fr;
+    gap: vars.$space-16;
+  }
+}
+
+.aboutImage {
+  border-radius: vars.$radius-base;
+  overflow: hidden;
+  box-shadow: vars.$shadow-lg;
+  aspect-ratio: 4 / 3;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.aboutContent {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+  gap: vars.$space-6;
+
+  @include mix.respond-to("lg") {
+    align-items: flex-start;
+    text-align: start;
+  }
+}
+
+.aboutTitle {
+  font-size: vars.$font-size-4xl;
+  font-weight: vars.$font-weight-regular;
+  color: vars.$color-text;
+  line-height: vars.$line-height-tight;
+}
+
+.aboutDesc {
+  font-size: vars.$font-size-lg;
+  color: vars.$color-text-light;
+  line-height: vars.$line-height-relaxed;
+  max-width: 50ch;
+}
+
+.aboutLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: vars.$space-4;
+  margin-top: vars.$space-2;
+
+  @include mix.respond-to("lg") {
+    justify-content: flex-start;
+  }
+
+  a {
+    font-family: vars.$font-family-heading !important;
+    font-weight: vars.$font-weight-regular;
+  }
+}
+
+// ── Our Team ──────────────────────────────────────────────────────────────────
+
+.team {
+  padding-block: vars.$space-24;
+  background-color: vars.$color-background;
+}
+
+.teamInner {
+  @include mix.container;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: vars.$space-12;
+}
+
+.teamHeading {
+  font-size: vars.$font-size-4xl;
+  font-weight: vars.$font-weight-regular;
+  color: vars.$color-text;
+  line-height: vars.$line-height-tight;
+  text-align: center;
+}
+
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(1fr);
+  gap: vars.$space-8;
+  width: 100%;
+
+  @include mix.respond-to("md") {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.teamMember {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.teamAvatar {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin-bottom: vars.$space-4;
+}
+
+.teamRole {
+  font-size: vars.$font-size-2xl;
+  font-family: vars.$font-family-heading;
+  color: vars.$color-text-light;
+  text-align: center;
+  margin: 0;
+}
+
+.teamName {
+  font-size: vars.$font-size-lg;
+  font-weight: vars.$font-weight-regular;
+  color: vars.$color-text;
+  text-align: center;
+  margin: 0;
+}
+

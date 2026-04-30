@@ -1,0 +1,187 @@
+@use "@/styles/variables" as vars;
+@use "@/styles/mixins" as mix;
+
+.contact {
+  background-color: vars.$color-white;
+  padding-block: vars.$space-24;
+  position: relative;
+}
+
+.contactLeaves {
+  display: none;
+  position: absolute;
+  bottom: -33px;
+  left: 0;
+  width: 140px;
+  pointer-events: none;
+  user-select: none;
+  transform: rotate(-90deg);
+
+  @include mix.respond-to("md") {
+    width: 340px;
+    display: block;
+  }
+}
+
+.contactInner {
+  @include mix.container;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: vars.$space-12;
+  align-items: start;
+  max-width: 800px;
+}
+
+.contactLeft {
+  display: flex;
+  flex-direction: column;
+  gap: vars.$space-6;
+  align-items: center;
+}
+
+.contactEyebrow {
+  display: inline-block;
+  font-size: vars.$font-size-sm;
+  font-weight: vars.$font-weight-semibold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: vars.$color-accent-light;
+}
+
+.contactTitle {
+  font-family: vars.$font-family-heading;
+  font-size: vars.$font-size-3xl;
+  font-weight: vars.$font-weight-regular;
+  color: vars.$color-text;
+  line-height: vars.$line-height-tight;
+  text-transform: capitalize;
+  text-align: center;
+
+  @include mix.respond-to("md") {
+    font-size: vars.$font-size-4xl;
+  }
+
+  @include mix.respond-to("lg") {
+    text-align: left;
+  }
+}
+
+.contactText {
+  font-size: vars.$font-size-lg;
+  color: vars.$color-text;
+  line-height: vars.$line-height-relaxed;
+  max-width: 90ch;
+  text-align: center;
+  font-size: vars.$font-size-xl;
+}
+
+.contactPromises {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: vars.$space-3;
+  padding: 0;
+  margin: 0;
+}
+
+.contactPromise {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: vars.$space-3;
+  font-size: vars.$font-size-base;
+  color: rgba(vars.$color-text, 0.9);
+
+  svg {
+    flex-shrink: 0;
+    color: vars.$color-accent;
+  }
+}
+
+.contactRight {
+  background-color: vars.$color-white;
+  border-radius: vars.$radius-base;
+  padding: vars.$space-8;
+  box-shadow: vars.$shadow-lg;
+  z-index: 1;
+}
+
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: vars.$space-5;
+}
+
+.contactFormRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: vars.$space-5;
+}
+
+.contactFormGroup {
+  display: flex;
+  flex-direction: column;
+  gap: vars.$space-2;
+
+  label {
+    font-size: vars.$font-size-base;
+    font-weight: vars.$font-weight-regular;
+    font-family: vars.$font-family-heading;
+    color: vars.$color-text;
+    letter-spacing: 0.02em;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: vars.$space-3 vars.$space-4;
+    font-size: vars.$font-size-base;
+    font-family: vars.$font-family-base;
+    color: vars.$color-text;
+    background-color: vars.$color-background;
+    border: vars.$border-width solid vars.$color-border;
+    border-radius: vars.$radius-base;
+    transition:
+      border-color vars.$transition-fast,
+      box-shadow vars.$transition-fast;
+    outline: none;
+
+    &::placeholder {
+      color: vars.$color-text-light;
+    }
+
+    &:focus {
+      border-color: vars.$color-primary;
+      box-shadow: 0 0 0 3px rgba(vars.$color-primary, 0.15);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+}
+
+.contactFormSubmit {
+  width: 100%;
+  background-color: vars.$color-primary;
+}
+
+.contactSuccess {
+  text-align: center;
+  padding: vars.$space-12 vars.$space-6;
+
+  p {
+    font-size: vars.$font-size-lg;
+    color: vars.$color-text-light;
+    margin-top: vars.$space-2;
+  }
+}
+
+.contactSuccessTitle {
+  font-family: vars.$font-family-heading;
+  font-size: vars.$font-size-2xl;
+  font-weight: vars.$font-weight-regular;
+  color: vars.$color-primary;
+  margin-bottom: vars.$space-2;
+}
